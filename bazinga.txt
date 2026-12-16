@@ -1,0 +1,43 @@
+CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+	dispatcher.register(
+	    Commands.literal("test_command")
+			.executes(context -> {
+			    context.getSource().sendSuccess(
+							() -> Component.literal("Called /test_command."),
+							false
+				);
+
+				return Command.SINGLE_SUCCESS;
+			})
+	);
+
+----------------
+
+!!! HASH MAPS !!!
+
+// Declaro um hashmap
+HashMap<Character, Integer> larguras = new HashMap<>();
+
+// Pegar um valor
+larguras.get('A');
+
+// Informar uma chave/atualizar
+larguras.put('C', 6);
+
+// verificar se uma chave existe
+larguras.containsKey('A'); // true
+
+// remover chave
+larguras.remove('A');
+
+// como usar um laço por todos os valores
+for (Map.Entry<String, Integer> entrada : idades.entrySet()) {
+    System.out.println(entrada.getKey());
+    System.out.println(entrada.getValue());
+}
+
+// verificar se existe o valor dentro do hash map
+larguras.containsKey(KEY);
+
+// retorna o value caso exista, ou um valor caso nao
+larguras.getOrDefault(KEY, 0);
